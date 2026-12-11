@@ -1,0 +1,48 @@
+# Dependencies; package-lock.json must remain tracked.
+node_modules/
+
+# Local configuration and credentials; placeholder examples remain trackable.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+/.aws/
+/secrets/
+*.credentials.json
+
+# Generated application, compiler and test output.
+dist/
+build/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# Private exports, uploads and local scratch files.
+/backups/
+/exports/
+/private-data/
+/uploads/
+/tmp/
+/temp/
+*.dump
+*.backup
+*.sql.gz
+
+# Supabase local state. Keep versioned SQL migrations tracked.
+supabase/.temp/
+supabase/.branches/
+supabase/seed.private.sql
+
+# Machine-specific files.
+.DS_Store
+Thumbs.db
+desktop.ini
+Desktop.ini
+.idea/
