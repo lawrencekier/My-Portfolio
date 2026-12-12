@@ -1,5 +1,7 @@
 # Phase 1 - Foundation, layout, routing and theme
 
+Historical checkpoint record: Phase 1 is complete at `7db30cbea8919cf2b818faee317533090bff9e7b`. Its original paths, pending-gate text and staging blocks below describe the record prepared before that commit; do not rerun them after restructuring. Current paths, commands and the next owner gate are in [Phase 1.1](PHASE_1_1.md) and [project progress](../../PROJECT_PROGRESS.md).
+
 ## Approval and boundary
 
 The owner explicitly approved Phase 1 with "proceed 2 phase 1" on 2026-12-11 (Asia/Singapore). Phase 0 checkpoint `911a8bf8eb409ccd3adfd78fcb121ef91ec15957` is verified. Work stops at the Phase 1 gate; Phase 2 is not approved.

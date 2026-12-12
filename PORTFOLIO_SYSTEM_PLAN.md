@@ -7,6 +7,21 @@
 
 > This document is the starting blueprint, not a final specification. The coding agent must interview the owner, inspect any existing project, and confirm consequential decisions before implementing. Proposed technologies and features can be revised with the owner's approval. Do not invent personal details, credentials, project achievements, or links.
 
+## Approved architecture amendment - 2026-12-12
+
+Discovery and Phase 1 are complete; the verified Phase 1 checkpoint is `7db30cbea8919cf2b818faee317533090bff9e7b`. The owner approved Phase 1.1 to restructure the existing implementation. This amendment and the [approved specification](docs/APPROVED_SYSTEM_PLAN.md) supersede proposed defaults and illustrative examples below; do not repeat discovery or implement later phases without approval.
+
+- Actual root: Portfolio. One root Git repository and npm workspace lockfile, with independently declared frontend/backend dependencies.
+- Approved stack: React/Vite/TypeScript/Tailwind, Express/Node/TypeScript, Supabase PostgreSQL/Auth/Storage and Render hosting. Retain packages/shared for pure browser-safe contracts. No stack replacement, additional ORM or new service is introduced by restructuring.
+- Frontend: frontend/public and frontend/src; app composition/routes/layouts remain separate from feature pages/components/hooks/services. Shared UI and theme context are reusable; feature modules do not import application composition. Public and owner layouts remain in the same React application.
+- Backend: backend/src/config, feature modules and applicable middleware/services/repositories; no artificial repository/controller layers for static liveness. Future Supabase migrations/policies/configuration belong in backend/supabase, starting only in approved Phase 2.
+- Environment: independent frontend/.env.example and backend/.env.example. Actual values remain ignored. A root .env is no longer application configuration; default local startup requires no env file or provider credentials.
+- Graphify: local code-only AST analysis, protected exclusions and incremental updates. Generated output remains ignored; no source/graph upload, external model, new hook or tool installation without approval. Graphs supplement source inspection and tests.
+- Retain all confirmed product decisions: no resume, basic Blog and Education, optional visit/source URLs, separate private drafts/published snapshots, a single provisioned owner with MFA, recoverable trash, protected media and shared persistent monochrome themes. Historical resume/provider examples below remain unapproved proposals.
+- Phase sequence: 0, 1, 1.1, then 2-9 from the master execution guide. Phase 1.1 changes organization/configuration, preserves behavior and runs cumulative regression checks; it does not implement data/auth/CRUD or deployment.
+
+Detailed boundaries, setup and acceptance are in [the Phase 1.1 guide](docs/phases/PHASE_1_1.md). The master phase plan and actual progress govern sequencing.
+
 ## 1. Instructions for the coding agent — read first
 
 Act as a senior full-stack developer, UI/UX designer, database architect, security engineer, and QA engineer. Collaborate with the owner to design and implement a polished, maintainable portfolio website with a secure admin dashboard.
@@ -369,77 +384,64 @@ erDiagram
 
 Published project routes must return an appropriate not-found state for unavailable projects without leaking their existence. Confirm SPA fallback configuration for deep links, and true HTTP 404 behavior if using SSR.
 
-## 12. Suggested modular project structure
+## 12. Approved modular project structure
 
-Adapt the structure to the confirmed framework; do not reorganize an existing repository without approval.
+Phase 1.1 replaces the earlier single-src sample with the actual feature-based monorepo. Create a directory only when it contains applicable code.
 
 ```text
-portfolio-cms/
-├── public/
-│   └── favicon.ico
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── common/
-│   │   ├── portfolio/
-│   │   └── admin/
-│   ├── layouts/
-│   │   ├── PublicLayout.jsx
-│   │   └── AdminLayout.jsx
-│   ├── pages/
-│   │   ├── public/
-│   │   │   ├── Home.jsx
-│   │   │   ├── Projects.jsx
-│   │   │   ├── ProjectDetails.jsx
-│   │   │   └── NotFound.jsx
-│   │   └── admin/
-│   │       ├── Login.jsx
-│   │       ├── Dashboard.jsx
-│   │       ├── ManageProjects.jsx
-│   │       ├── ProjectEditor.jsx
-│   │       ├── ProjectPreview.jsx
-│   │       ├── ManageProfile.jsx
-│   │       ├── ManageSkills.jsx
-│   │       ├── ManageExperience.jsx
-│   │       ├── ManageEducation.jsx
-│   │       ├── ManageCertificates.jsx
-│   │       ├── ManageSocialLinks.jsx
-│   │       ├── Messages.jsx
-│   │       ├── Media.jsx
-│   │       └── Settings.jsx
-│   ├── hooks/
-│   ├── contexts/
-│   │   ├── AuthContext.jsx
-│   │   └── ThemeContext.jsx
-│   ├── lib/
-│   │   └── supabaseClient.js
-│   ├── services/
-│   │   ├── projectService.js
-│   │   ├── skillService.js
-│   │   ├── profileService.js
-│   │   └── storageService.js
-│   ├── routes/
-│   │   └── ProtectedRoute.jsx
-│   ├── styles/
-│   │   └── theme.css
-│   ├── utils/
-│   ├── App.jsx
-│   └── main.jsx
-├── supabase/
-│   ├── migrations/
-│   └── functions/
-├── tests/
-├── .env.example
+Portfolio/
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/ui/
+│   │   ├── components/shared/
+│   │   ├── contexts/
+│   │   ├── features/
+│   │   │   ├── auth/pages/
+│   │   │   ├── blog/pages/
+│   │   │   ├── dashboard/{components,hooks,pages,services}/
+│   │   │   ├── portfolio/pages/
+│   │   │   └── projects/pages/
+│   │   ├── hooks/
+│   │   ├── layouts/{admin,public}/
+│   │   ├── routes/
+│   │   ├── styles/
+│   │   └── main.tsx
+│   ├── tests/{e2e,helpers}/
+│   ├── .env.example
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+├── backend/
+│   ├── src/config/
+│   ├── src/modules/health/
+│   ├── src/middleware/
+│   ├── src/app.ts
+│   ├── src/index.ts
+│   ├── tests/
+│   ├── .env.example
+│   ├── package.json
+│   └── tsconfig.json
+├── packages/shared/
+├── scripts/check-architecture.mjs
+├── docs/
+├── AGENTS.md
+├── .graphifyignore
 ├── .gitignore
 ├── package.json
+├── package-lock.json
 ├── PORTFOLIO_SYSTEM_PLAN.md
+├── PORTFOLIO_MASTER_PHASE_PLAN.md
 ├── PROJECT_PROGRESS.md
 └── README.md
 ```
 
-Separate UI, business logic, data access, and authentication. Avoid large monolithic components, redundant dependencies, unnecessary global state, and duplication. Use shared form validation and common UI primitives where practical. For JavaScript projects, use clear contracts and optionally JSDoc; for TypeScript, define explicit data types.
+Keep existing agent resources at the root. Future backend/supabase migrations, policies and functions start in approved Phase 2. Feature-specific components, services, hooks and tests stay with their feature; shared modules contain reusable behavior. Composition imports features, not the reverse. Frontend/backend communicate through public-safe contracts and HTTP, never cross-import runtime code. No empty future feature folders or fabricated secured routes are needed.
 
-## 13. Phased development roadmap
+## 13. Historical proposed roadmap and execution amendment
+
+The canonical execution sequence is Phase 0, 1, 1.1, then 2-9 in the master guide. The original discovery roadmap below is retained as proposed history; it does not authorize later work. Phase 1.1 preserves all approved requirements and must pass its owner gate before Phase 2.
 
 The proposed order prioritizes an end-to-end project publishing flow early. Refine the schedule with the owner. No implementation begins until discovery approval.
 

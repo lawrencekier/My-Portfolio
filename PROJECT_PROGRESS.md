@@ -1,11 +1,11 @@
 # Project progress
 
-- **Last updated:** 2026-12-11 (Asia/Singapore)
-- **Current phase:** 1 - Foundation, layout, routing, theme and test harness
-- **Phase status:** IN PROGRESS - implementation and agent verification complete; owner manual acceptance and Phase 1 checkpoint pending
-- **Authorized scope:** The owner explicitly approved Phase 1 only with "proceed 2 phase 1". Phase 2 is not approved.
-- **Exact next action:** Owner starts `npm.cmd run dev`, follows the manual acceptance checklist in `docs/phases/PHASE_1.md`, reviews/stages its exact 55-file manifest, and creates the Phase 1 commit. Verify the actual commit/status before closing this gate. Wait for separate explicit Phase 2 approval; do not start provider setup or database/auth implementation yet.
-- **Verified checkpoint:** `911a8bf8eb409ccd3adfd78fcb121ef91ec15957` on `main`, parent `9aa78844984067943e3bb6ae93fb4bcf15730903`.
+- **Last updated:** 2026-12-12 (Asia/Singapore)
+- **Current phase:** 1.1 - Modular architecture restructuring
+- **Phase status:** IN PROGRESS - implementation and agent checks complete; owner manual acceptance and Phase 1.1 checkpoint pending
+- **Authorized scope:** Owner explicitly approved the proposed Phase 1.1 plan and said "phase 1.1 is approve proceed". Phase 2 is not approved.
+- **Exact next action:** Owner starts npm.cmd run dev, follows the Phase 1.1 manual checklist, then uses its validated single git add command and staged review/commit instructions. Verify the real new checkpoint/status and wait for separate explicit Phase 2 approval.
+- **Verified checkpoint:** `7db30cbea8919cf2b818faee317533090bff9e7b` on `main`, parent `911a8bf8eb409ccd3adfd78fcb121ef91ec15957`; exactly 55 Phase 1 paths verified.
 - **Post-commit record:** README and this file contain intentional post-checkpoint status/authentication guidance. Include these notes in the next reviewed commit; no amend or extra Phase 0 checkpoint is required. The working tree was clean when the checkpoint was verified.
 
 ## Governing records and approval
@@ -19,6 +19,7 @@
 - On 2026-12-11, the owner selected option 1 to explicitly accept the original system plan's three intentional two-space Markdown hard breaks (lines 3-5) as a non-critical Phase 0 whitespace-check exception. Preserve those lines and both original files; no repeated approval is needed for this exact finding.
 - The owner completed staging/review, accepted the known whitespace findings, created `911a8bf`, and supplied clean-status/history outputs. Independent read-only verification confirmed the checkpoint and closed Phase 0. This does not approve Phase 1.
 - The owner subsequently explicitly approved Phase 1 with "proceed 2 phase 1" on 2026-12-11. Its preflight and scope are in docs/phases/PHASE_1.md. Only the foundation phase is now authorized; Phase 2 remains gated.
+- On 2026-12-12, verified the owner's Phase 1 commit `7db30cbea8919cf2b818faee317533090bff9e7b`, its 55 intended paths and preserved parent `911a8bf`. The owner confirmed completion and explicitly approved the proposed Phase 1.1 restructuring plan. The updated master prompt governs the approved implementation; Phase 2 remains unapproved.
 - No authority to automatically commit, push, deploy, apply remote migrations, create paid resources or perform destructive operations.
 
 ## Confirmed decisions
@@ -35,6 +36,7 @@
 | Themes | Device default; explicit persistent preference shared across public/admin |
 | Interactions | Filters, gallery, active navigation, skill/project links, expandable experience, copy email, subtle accessible motion |
 | Stack | PERN, React/Vite/TypeScript, Tailwind, Express/Node/TypeScript |
+| Organization | Feature-based frontend/ and backend/ workspaces; pure packages/shared contracts; independent app manifests/env examples and one root lockfile |
 | Data/services | Supabase PostgreSQL/Auth/Storage; Render frontend/backend; GitHub |
 | Read/write flow | Public published reads directly from Supabase; admin/contact operations through Express |
 | Editor | Toolbar editor using Tiptap open-source extensions |
@@ -59,8 +61,9 @@ See the approved specification for the complete logical schema, route map, secur
 | Phase | Dependency | Status | Exit/owner confirmation |
 | --- | --- | --- | --- |
 | 0 - Decisions and baseline | Existing discovery | COMPLETE | Owner review/commit and clean checkpoint verified at `911a8bf`; original Markdown exception accepted |
-| 1 - Foundation, layouts and theme | Accepted Phase 0 checkpoint | IN PROGRESS / APPROVED | Implementation and agent checks pass; owner acceptance/checkpoint pending |
-| 2 - Database/auth/MFA/storage | Accepted Phase 1 | NOT STARTED / NOT APPROVED | Future |
+| 1 - Foundation, layouts and theme | Accepted Phase 0 checkpoint | COMPLETE | Owner confirmed completion and created verified checkpoint `7db30cb` |
+| 1.1 - Modular frontend/backend restructuring | Accepted Phase 1 checkpoint | IN PROGRESS / APPROVED | Baseline and post-change 31 unit/API + 32 browser checks pass; independent builds/tests/run commands and visual review pass; owner gate pending |
+| 2 - Database/auth/MFA/storage | Accepted Phase 1.1 | NOT STARTED / NOT APPROVED | Future |
 | 3 - Project CMS/publishing | Accepted Phase 2 | NOT STARTED / NOT APPROVED | Future |
 | 4 - Public portfolio/interactions | Accepted Phase 3 | NOT STARTED / NOT APPROVED | Future |
 | 5 - Remaining CMS/blog/settings | Accepted Phase 4 | NOT STARTED / NOT APPROVED | Future |
@@ -119,7 +122,24 @@ Completed Phase 0 work:
 
 Phase 0 gate is closed. No repeated identity changes or extra Phase 0 commit is required. The owner has since approved Phase 1; preserve the verified checkpoint and carry its post-commit documentation notes into that next reviewed commit.
 
-## Phase 1 execution record
+## Phase 1.1 execution record
+
+- Approved boundary and initial results are in [the phase guide](docs/phases/PHASE_1_1.md). Phase 1 checkpoint is verified; no restart of discovery/foundation occurred.
+- Fresh baseline: npm.cmd run check passed outside the restricted sandbox, including 31 tests in five files and all builds. Baseline browser suite: 32 passed in 27.5 s, exit 0. Initial sandbox lint could not scan the owner's .codex skill references; the approved normal-process retry passed. Application lint now explicitly excludes agent/tool/graph artifacts, without weakening application rules or tests.
+- Moved apps/web to frontend, apps/api to backend and browser tests into frontend/tests/e2e. Reorganized existing feature pages, shared rendering, layouts, theme context, hooks and routes. The dashboard's request service, lifecycle hook and rendering are separate. Express health routing/config/middleware remain local liveness only. No auth/SQL/CRUD or provider resources were added.
+- Updated workspace/TypeScript/test/import/build paths and separate env examples. Existing .env files were absent; defaults still require none. Root .env.example is a pointer, frontend/.env configures the local proxy, backend/.env configures the API. Actual values remain ignored.
+- npm install --ignore-scripts relinked workspaces after an offline attempt lacked a cached optional artifact. Registry trust used NODE_USE_SYSTEM_CA=1; no TLS checks were disabled. Zero audit findings; no resolved dependency versions changed. npm removed an obsolete esbuild lock entry left from the earlier helper removal. The existing root dependency set/stack is preserved.
+- Post-change npm.cmd run check: PASS, zero lint warnings, architecture boundaries/cycle check, types, the same 31 tests and production builds. Architecture check: 34 source/test files, 53 internal imports, no cycles or forbidden imports.
+- Post-change npm.cmd run test:e2e: PASS, the same 32 checks in 27.4 s, exit 0. No assertions were removed or weakened. The production admin route/module remains excluded.
+- Independent build:frontend and build:backend commands passed. Independent tests passed: frontend 17, backend 6, shared contracts 8. These are the same cumulative 31 tests, not additional unique tests.
+- Independent runtime checks passed: dev:backend served the real health JSON on port 4101 with frontend/default API ports closed; dev:frontend served the app with both API ports closed. start:backend served the compiled API on port 4000. Real-browser retry recovered after that backend became reachable. All owned processes were stopped.
+- Visual review: public light/dark, local admin light/dark and phone screenshots inspected under ignored test-results/phase11-visual/. Additional 320/820/1440 px public/admin checks passed without horizontal overflow. Existing stylesheet and before-paint theme behavior are preserved; bundle sizes are build measurements, not field performance claims.
+- Graphify 0.9.129: initial local code-only graph and deterministic clustering created; shared theme/UI/routes/health dependencies queried. After moves, graphify update . --no-cluster refreshed imports and removed obsolete source paths. AST extraction does not model every callback/test symbol; no external model or upload was used. Code graph refresh/query is complete: 306 nodes, 22 communities. Final file/document review is recorded below.
+- Updated both planning documents under the owner's explicit amendment authority, retaining approved scope (including no resume). README uses current commands; the old README was preserved as a clearly labeled historical setup record. AGENTS.md retains the owner's Graphify instructions and adds concise repository boundaries.
+- Owner-added .codex resources, the installer and stray file remain untouched and excluded from the phase checkpoint. Graph output and generated artifacts remain ignored. No staging, commit, push, remote migration or deployment was performed.
+- Final review: 67 current files / 104 old-new paths; seven JSON files and all package/lock dependency maps validated; 36 local links and Markdown fences checked; six credential patterns found no matches; 16 private/generated ignore probes passed. Original system-plan metadata lines 3-5 retain their already accepted two-space hard breaks. The original owner Graphify instruction section is preserved exactly. No obsolete apps/ or root tests/e2e/ source paths remain in the graph. The index is empty. A PowerShell UTF-8 diagram/audit-helper encoding issue was corrected; no application behavior was affected.
+
+## Phase 1 execution record (historical)
 
 - Preflight: only README/progress follow-up notes were uncommitted; no unrelated work or staged changes. `git diff --check`, original hashes and env-ignore checks passed. No application baseline existed.
 - Added npm workspaces (`apps/web`, `apps/api`, `packages/shared`), shared TypeScript/Zod contracts, Express liveness/security headers, React public routes/empty states and development-only admin module previews.
@@ -212,34 +232,31 @@ Local-link/fence parsing, six credential-pattern checks and SHA-256 comparisons 
 
 ## Setup, configuration and migrations
 
-- Existing GitHub URL, remote `main`, initial commit and tree verified. Repository visibility, account settings and deployment connections are not verified.
-- Local repository initialization and origin verified. Local `main` HEAD is `911a8bf8eb409ccd3adfd78fcb121ef91ec15957`; its parent is the existing initial commit. The owner's attempted push failed as the other account; `origin/main` locally remains `9aa7884`. No successful push or new remote-tip verification is claimed.
-- Portfolio-specific local author fields are configured and match the verified commit. Global settings were not changed by the agent. Repository-local credential username selection and intended-account browser login are owner setup actions still pending verification. Never erase the other project's saved credentials as a default fix.
-- Pending intended files are exactly the 55 Phase 1 manifest paths: root tooling, workspace source/tests, phase guide and updates to README/progress/approved-plan authorization. Earlier README/progress notes are intentionally included. The unrelated untracked Python installer is excluded and untouched; no other owner edits were incorporated.
-- Supabase project/schema, owner identity, MFA, RLS, storage, recovery and billing unverified; setup is Phase 2.
-- Render services/branches/routing/billing unverified; production setup is Phase 9.
-- `.env.example` defines optional local `API_PORT`; no real `.env` or Supabase secrets are needed/created. Browser tooling uses process-local `PLAYWRIGHT_BROWSERS_PATH`; registry access uses process-local `NODE_USE_SYSTEM_CA`. App/API URLs are local only.
-- No migrations written or applied in any environment.
-- Node `24.11.1`/npm `11.6.2` and the pinned dependency installation/build are verified. The D: headless Chromium cache is installed. No further installation is required to run the current workspace.
-- Owner setup steps are in README. No secrets are requested in chat.
+- Existing root/main/origin are preserved. Local HEAD is 7db30cbea8919cf2b818faee317533090bff9e7b, parent 911a8bf8eb409ccd3adfd78fcb121ef91ec15957. The local origin/main reference is now 911a8bf; no current live remote-tip/authentication verification or agent push is claimed.
+- Phase 1.1 has 37 relocated files, 16 new-to-Git files and 14 modified existing paths (104 old/new path entries, 67 logical operations). The single-command stage guide was validated with Git --dry-run against exactly those 104 paths; the index remains unstaged. Git may pair moves as renames in normal output.
+- The owner's updated master prompt is retained; AGENTS.md keeps its original Graphify section plus concise repository boundaries. The original preflight master prompt is also preserved in ignored graphify-out/phase11-baseline/owner-master-plan.md. Existing .codex resources, installer and stray file remain untouched/excluded.
+- Node 24.11.1/npm 11.6.2 and locked dependencies/workspace links are verified. Resolved versions did not change. Zero vulnerabilities were reported by the final workspace refresh audit. Five informational physical installation leftovers/optional helpers are listed below.
+- Configuration examples: frontend/.env.example uses API_PROXY_TARGET; backend/.env.example uses API_PORT. Defaults need no actual env file or credential. The root example is a pointer and a root .env is not read. No actual env files existed or were created/migrated.
+- Graphify 0.9.129 is installed globally, not a runtime dependency. Local code-only extraction and no-label clustering are used; graphify-out is ignored. No API key, external model, upload, hook/MCP install or reinstall occurred. The code graph is current after supported updates; requirements/documents are not semantically indexed.
+- Supabase schema/Auth/MFA/RLS/storage/provider setup remains NOT STARTED / NOT APPROVED for Phase 2. No migrations, seed data, SQL policies or resources were created/applied.
+- Render/Vercel account state, live settings/billing, DNS and deployments are unverified. No provider changes are required now. Production preparation remains Phase 9; the local backend still binds to loopback and the unfinished admin is excluded from production.
+- Independent builds/tests and local starts were verified. All owned servers are stopped. The D: Playwright cache remains installed; reports/visual artifacts remain ignored. No paid resources were used.
 
-## Known issues, risks and rollback
+## Known issues, limits and recovery
 
-1. **Phase 0 is complete; Phase 1 implementation and agent checks pass.** Owner manual acceptance and the new checkpoint remain pending. Phase 2 is not approved.
-2. Remote state may change after inspection. The README requires a hash/tree recheck before attaching local history; stop if it differs. The inspected remote contains only its original README heading, which is retained.
-3. Phase 1 foundation behavior is verified within the recorded test scope. Database authorization, actual authentication/MFA, content CRUD, publishing, uploads and contact submission remain future work; admin is a development-only preview excluded from production.
-4. Free Render backend startup, Supabase inactivity pauses and quotas affect availability; inspect account spending controls before deployment.
-5. Static SPA sharing/404 limits, signed-link expiry/cached copies, and restricted default auth email were disclosed in the approved plan.
-6. Phase 1 is not committed yet. Before any requested rollback, stop owned services, preserve owner/unrelated files and review the exact 55-file manifest against `911a8bf`. After a Phase 1 commit exists, choose a reviewed revert using its verified hash. No database/provider rollback is needed; no reset, clean, delete or rollback is authorized or performed.
-7. The planned baseline commit starts tracking the two original owner plans. Reverting it blindly would remove those files from the checkout; preserve copies and review the actual commit/dependencies before any rollback. No rollback is authorized or performed.
-8. **Optional GitHub backup pending:** push denied to the other project's GitHub account. Owner must authenticate with an account having write access to this repository. The proposed fix scopes account preference to this repository and retains other credentials. The local checkpoint remains valid; no force push, commit amendment or phase restart is needed.
-9. C: free space was insufficient for the full browser download. Headless Chromium uses the approved D: cache; Firefox, WebKit and physical-device release testing remain later QA. Keep the unrelated installer out of this checkpoint.
-10. `npm ls --depth=0` exits 0 but labels four installed transitive WASM helper packages extraneous (`@emnapi/core`, `@emnapi/wasi-threads`, `@napi-rs/wasm-runtime`, `@tybys/wasm-util`). They have lockfile entries; Windows-native Rolldown/Tailwind bindings resolve and the full checks pass. Package/lock dependency maps match. No dependency cleanup or lockfile rewrite was performed for these informational labels.
+1. Phase 1 is complete; Phase 1.1 implementation and agent checks pass. Owner manual acceptance and a new checkpoint remain pending. Phase 2 is not approved.
+2. This is still a foundation: no real authentication/MFA, private-data authorization, DB/storage, CRUD, publication or contact submission. Admin is an honest development-only preview; do not treat production exclusion as authentication.
+3. Chromium tests emulate phone/tablet/desktop. Firefox/WebKit, physical-device testing and complete accessibility certification remain later QA. Graphify AST has incomplete callback/test symbol coverage and does not replace actual verification.
+4. npm ls --depth=0 exits 0 but labels @emnapi/core, @emnapi/wasi-threads, @napi-rs/wasm-runtime, @tybys/wasm-util and @esbuild/win32-x64 extraneous in the existing physical installation. Native bindings resolve and all checks pass. No forced cleanup, upgrade or security bypass was used for these informational labels; a future dependency restore uses the tracked lockfile.
+5. C: space was insufficient for a full browser download; use the installed D: headless cache. Preserve the unrelated installer and stray file. No deletion/move/execution of either occurred.
+6. No DB/provider rollback is needed. Before any requested code rollback, preserve env/owner files, the original master prompt and AGENTS.md/.codex resources. A blind revert of this future phase commit could remove owner-supplied instructions newly adopted into Git. Review the exact manifest against 7db30cb and use only a separately reviewed recovery plan; no destructive reset/clean/delete/history rewrite is authorized.
+7. Remote backup of Phase 1/1.1 is not verified; local origin/main records 911a8bf. The earlier other-account 403 is historical, and current credentials were not inspected or changed. If it recurs, use the archived account-specific guidance while retaining other-project credentials. No force push or global identity change.
+8. Free-provider availability/quotas, static-SPA sharing/404 limits, media expiry/cache limitations and recovery requirements remain as approved. Recheck actual provider settings and costs at their setup gates before deployment.
 
-## Session recovery and next action
+## Session recovery and exact next action
 
-Read this record and both governing plans plus the approved specification. Inspect actual files/Git state before acting. If Git has since been initialized or the owner has committed, verify its root, branch, history, diff and commit first rather than reinitializing or restaging blindly.
+Read the governing records and inspect actual Git state before acting. Resume Phase 1.1's owner gate; do not recreate scaffolding or repeat the finished moves. New application paths are frontend/ and backend/, with packages/shared contracts and one root lockfile.
 
-**Immediate next action:** Owner starts `npm.cmd run dev`, tests the checklist in [the Phase 1 guide](docs/phases/PHASE_1.md), then uses its explicit 55-path stage/review/commit block. Verify the real new commit and remaining status; the unrelated installer may remain untracked. Use `PLAYWRIGHT_BROWSERS_PATH=D:\PortfolioTools\playwright` only when rerunning browser tooling. Optional GitHub push remains unverified and non-blocking. Do not repeat completed scaffolding or provider setup. Wait for explicit Phase 2 approval after closing the owner gate.
+The next action is owner manual acceptance using README and docs/phases/PHASE_1_1.md, then its validated single git add command, staged review/whitespace check and the proposed refactor commit. Verify the real hash/status afterward; the preserved .codex directory, installer and stray file may remain untracked. Optional push is separate and may trigger an existing hosting connection.
 
-When a checkpoint is verified, record its real hash at the next documentation update; the original commit cannot contain its own hash. Do not create a circular amend requirement. Phase 1 remains separately gated.
+Record the actual new checkpoint in the next reviewed documentation update; do not amend a commit to contain its own hash. Phase 2 needs separate explicit approval after the owner gate. Do not run Supabase setup, remote migrations or deployments during this handoff.

@@ -1,88 +1,757 @@
-# Portfollio — Master Agent Prompt & Phased Implementation Playbook
+# Portfolio — Master Agent Prompt & Phased Implementation Playbook
 
-**Repository/root folder:** `Portfollio` (exact spelling)
+**Repository/root folder:** `Portfolio` (exact spelling)
 **Companion requirements:** `PORTFOLIO_SYSTEM_PLAN.md`
 **Persistent implementation record:** `PROJECT_PROGRESS.md`
 **Status:** Execution instructions to supplement the discovery prompt already sent to the coding agent. This document is not approval to start coding, change providers, or deploy.
 
-## 1. Master instruction to the coding agent
+**Current execution authorization (2026-12-12):** The owner approved the proposed Phase 1.1 restructuring plan and instructed implementation. Phase 1 checkpoint `7db30cbea8919cf2b818faee317533090bff9e7b` is verified. Complete Phase 1.1 only, then stop for owner acceptance and commit. Phase 2 requires separate approval. See [the Phase 1.1 execution record](docs/phases/PHASE_1_1.md) and [current progress](PROJECT_PROGRESS.md).
 
-Act as my senior full-stack developer, software architect, UI/UX designer, database engineer, security engineer, and QA tester. Build my personal portfolio management system in the existing `Portfollio` root folder. The public portfolio must be interactive yet professional; the private admin CMS must let me update content without source-code edits or redeployment for ordinary content changes.
+**Confirmed scope clarification:** PERN, TypeScript, Supabase and Render remain approved. Resume functionality remains excluded; generic examples below do not reinstate it. Preserve Blog and Education. The latest owner instructions and confirmed decisions govern older proposed defaults.
 
-Read this entire playbook, `PORTFOLIO_SYSTEM_PLAN.md`, `PROJECT_PROGRESS.md` if it exists, any applicable `AGENTS.md`, the README, and the relevant repository files before acting. Do not create a second nested `Portfollio` folder. Inspect the working tree, branches, current implementation, existing tests, and earlier discovery answers. Treat existing user work as valuable; do not overwrite it.
+**Execution paths:** Use frontend/ and backend/ with packages/shared/ for pure contracts, independent application manifests and one root lockfile. All Phase 2-9 work follows these boundaries: feature modules in each application, frontend tests in frontend/tests/, and versioned database/security files in backend/supabase/ when Phase 2 is approved. Build/deploy each app from the repository root so shared contracts remain available. Preserve existing .codex/ resources; do not create empty .agents/ or future feature folders solely to match an example.
 
-I already sent you the initial discovery prompt. Continue that conversation, reuse all answers and approvals you actually have, and ask only unresolved questions. Do not restart discovery, reinitialize a working project, or repeat completed work. If earlier answers are not available, distinguish that from unanswered questions and recover them from the progress file or ask only what is essential.
+**Canonical dependencies:** 0 -> 1 -> 1.1 -> 2 -> 3 -> 4 -> 5 -> 6 (or approved skip) -> 7 -> 8 -> 9. Each completed phase requires owner acceptance and a verified checkpoint before the next separately approved phase. Use the updated A-J end-of-phase report below; it includes the requirements of the older eight-part handoff checklist retained later in this guide.
 
-The approved requirements and subsequent explicit owner decisions govern functionality; this playbook governs sequencing, safety, testing, handoff, and phase gates. The system plan contains proposed choices, not permission to implement every optional feature. Report contradictions instead of silently choosing. React/Vite, Tailwind, Supabase and Vercel are proposed defaults; Render is an alternative hosting option or a host for a separate backend only if the final architecture needs it. Confirm the actual stack, budget and deployment target during discovery. Do not add an unnecessary backend or require both hosting providers.
+# MASTER DEVELOPMENT INSTRUCTIONS — PERSONAL PORTFOLIO CMS
 
-Work through the phases below one at a time. Start only the next incomplete, approved phase. Before changing anything, present the phase plan, permitted scope, dependencies, files/modules affected, baseline test results, any required owner setup and acceptance criteria. After the phase, verify it and all earlier working functionality, update documentation, provide any owner setup or verification instructions and exact Git Bash commands to commit that phase, then stop. Do not start another phase until I explicitly approve continuation. If owner setup is blocking, stop before dependent work and provide the steps; resume the same phase after setup is confirmed. Never claim untested or blocked work is complete.
+Act as my senior full-stack developer, software architect, UI/UX designer, database engineer, security engineer, and QA tester.
 
-Do not execute commits, pushes, deployments, remote database migrations, paid resource creation, or destructive operations without my explicit permission for that action. By default, I will run the Git Bash commands you provide. You may inspect the repository and run safe local verification within the approved phase.
+Continue our existing portfolio development project. Do not restart discovery, repeat previously answered questions, or rebuild completed functionality unnecessarily.
 
-## 2. Non-negotiable product requirements
+## 1. Project Context
 
-- Public portfolio plus private owner-only admin dashboard. No public registration unless I explicitly change the scope.
-- Monochrome black-and-white visual identity with neutral grays; intentionally designed light and dark modes, persistent accessible toggle and consistent semantic design tokens. Actual screenshots may retain their colors; semantic feedback must be understandable without color alone.
-- Responsive desktop/tablet/mobile layouts; professional typography, meaningful whitespace, keyboard access, visible focus states, and reduced-motion support. Aim for WCAG AA.
-- Purposeful interactivity: project search/filtering, hover and keyboard-focus previews, accessible image gallery, smooth navigation, expandable content and restrained animations where approved. No excessive effects, scroll hijacking, or animations that block access to content.
-- Published content is dynamic and comes from the CMS/data source. Drafts, private assets, admin data and messages are never exposed through public APIs, URLs or build output.
-- Prefer simple, maintainable modular code and reusable UI, with clear separation between public pages, admin pages, auth, services, data models and styles. Keep the agreed budget and scope in mind.
-- Do not fabricate identity, credentials, project links, achievements or usage metrics. Clearly label temporary development fixtures and remove them from production.
+- Root folder: `Portfolio`
+- Phase 1: Already completed.
+- Next phase: Phase 1.1 — Modular Architecture Restructuring.
+- Development approach: Incremental, modular, phase-based development.
+- Project goal: An interactive yet professional public developer portfolio with a secure admin dashboard for managing portfolio content.
 
-## 3. Phase isolation and non-regression contract
+Before performing any work, read and understand:
 
-The objective is to preserve all working functionality while extending the application. No process can guarantee zero regressions; prove compatibility with tests and transparent review. Dependencies between phases are intentional, but unrelated behavior must not change.
+- `PORTFOLIO_SYSTEM_PLAN.md`
+- `PORTFOLIO_MASTER_PHASE_PLAN.md`
+- `PROJECT_PROGRESS.md`
+- `README.md`
+- `AGENTS.md`, if available.
+- Graphify skill instructions, if installed.
+- Existing repository structure, configurations, source code, and Git history.
 
-### Before any implementation in a phase
+Preserve all previously confirmed requirements and technology decisions unless I explicitly approve changes.
 
-1. Read the progress log, approved requirements, current phase and previous phase acceptance criteria. Confirm the exact working directory and inspect `git status --short`, `git branch --show-current`, and recent commits when Git is initialized. If no repository exists yet, follow the initial Git setup gate.
-2. Identify existing uncommitted user changes, pending migrations, failed checks and incomplete work. Do not stash, reset, delete, or include unrelated work in a commit without approval. If overlapping edits make safe implementation impossible, report the conflict and request direction.
-3. Define the change boundary: in-scope files/features, out-of-scope modules, shared components/contracts that might be affected, and intended test coverage. Prefer a new feature module over broad refactoring.
-4. Run the applicable baseline lint/typecheck/build/test commands actually defined in the repository. Record commands and outcomes. If a pre-existing issue blocks the new phase or prevents reliable verification, stop and explain; unrelated existing failures require an approved exception and must remain visible in the report.
-5. Identify external setup, secrets, migration risk and rollback requirements. Ask for any required owner action before depending on it.
+## 2. Source of Truth
 
-### During implementation
+Follow this order when resolving conflicting requirements:
 
-- Keep existing routes, public interfaces, database contracts, auth policies, theme behavior, accessibility and data intact. Do not rewrite previous phases just because a different implementation seems cleaner.
-- If changing shared components, dependencies, routes, schema or auth is truly necessary, explain the impact, list affected features and tests, propose a backward-compatible change, and obtain approval for a material scope expansion. Small agreed wiring changes are allowed and must be tested.
-- Use additive, versioned migrations where practical. Do not edit migrations already applied to shared environments; add a new migration instead. Backfill and validate data before tightening constraints. Do not drop, truncate, reset or overwrite existing data. Separate destructive cleanup into an explicitly approved change with backup and recovery plans.
-- Avoid global CSS leakage, duplicate dependencies, hardcoded secrets, conflicting environment variables, and hidden demo fallbacks that mask real failures. Keep package lockfiles in version control. Do not upgrade unrelated dependencies.
-- Use local/test environments and synthetic data for automated tests. Never point a destructive test at production. Use proper RLS and storage authorization, not only frontend route guards.
-- Add or update focused tests for each new feature and for touched shared behavior. Keep feature-specific tests reusable in later phases. Do not remove or weaken existing tests to make a phase pass.
+1. My latest explicitly approved instructions.
+2. Confirmed decisions recorded in `PROJECT_PROGRESS.md`.
+3. `PORTFOLIO_MASTER_PHASE_PLAN.md`.
+4. `PORTFOLIO_SYSTEM_PLAN.md`.
+5. Existing implementation and supporting documentation.
 
-### At each phase boundary
+Graphify is a supplementary analysis tool, not the authoritative source of system requirements.
 
-- Run new feature tests plus cumulative regression checks from every earlier implemented phase; include applicable lint, typecheck, production build and integration/E2E checks. Validate directly in browser where possible, including mobile and both themes. Use exact project scripts rather than inventing `npm` commands that do not exist.
-- Inspect the final diff, new files and staged changes if any. Check for secrets, private fixtures, accidental generated files and unrelated edits. Review migration effects and data preservation.
-- Report each check as PASS, FAIL, BLOCKED, or NOT RUN (with reason). A test that could not be executed is not a pass. An unresolved required check blocks the phase gate unless the owner explicitly accepts a documented non-critical exception; never waive a critical security failure.
-- If a new regression appears, repair it within the authorized scope or stop with a precise diagnosis. Do not hide it, bypass a test, or continue into the next phase.
-- Record the rollback path for code and any external changes. Git reversion does not revert databases, storage, provider settings or deployed infrastructure; document these separately.
-- Update `PROJECT_PROGRESS.md` before handoff, then provide the owner action guide and Git Bash block. Stop and wait for verification, the phase commit (or explicit waiver), and the owner's next-phase approval.
+If conflicting requirements cannot be resolved safely, explain the conflict and ask for clarification before implementing affected functionality.
 
-## 4. Phase map and dependencies
+## 3. Non-Negotiable Design Requirements
 
-The following execution phases refine Sections 13–14 of the original system plan into smaller, testable units. Optional phases/features may be marked NOT APPLICABLE with a documented reason. No unapproved feature is required merely because it appears here.
+The portfolio must maintain:
 
-| Phase | Scope | Depends on | Original roadmap |
-|---|---|---|---|
-| 0 | Discovery, approved decisions, repository baseline | Existing interview | 0 |
-| 1 | Project foundation, layout, routing, theme and test harness | 0 | 1 |
-| 2 | Database, auth, authorization, storage foundation | 1 | 2 |
-| 3 | Project CMS and secure publishing vertical slice | 2 | 3 |
-| 4 | Public portfolio experience and project interactivity | 3 | 3–4 |
-| 5 | Remaining CMS modules and dynamic public content | 4 | 4 |
-| 6 | Contact/inbox and approved integrations | 5 | 5 |
-| 7 | Design polish, accessibility, SEO, performance | 6 (or approved skip) | 5 |
-| 8 | Full QA, hardening and release readiness | 7 | 6 |
-| 9 | Deployment, live verification and handoff | 8 | 6 |
+- Black-and-white monochrome design.
+- Persistent dark/light mode toggle.
+- Modern, minimalist, and professional aesthetics.
+- Meaningful interactive features.
+- Smooth and purposeful animations.
+- Responsive desktop, tablet, and mobile layouts.
+- Accessible navigation and readable typography.
+- Consistent design tokens and reusable UI components.
+- Proper loading, empty, success, and error states.
+- Reduced-motion support for accessibility.
+- Optimized performance.
 
+The portfolio should demonstrate my technical capabilities through actual functionality, thoughtful interactions, and polished presentation rather than excessive animations.
+
+Do not introduce unnecessary visual effects that negatively affect usability, performance, accessibility, or professionalism.
+
+## 4. Modular Architecture Requirements
+
+Use a feature-based modular monorepo architecture with separate frontend and backend directories.
+
+Required high-level structure:
+
+```text
+Portfolio/
+├── frontend/
+├── backend/
+├── .agents/
+├── .gitignore
+├── .graphifyignore
+├── AGENTS.md
+├── README.md
+├── PORTFOLIO_SYSTEM_PLAN.md
+├── PORTFOLIO_MASTER_PHASE_PLAN.md
+└── PROJECT_PROGRESS.md
+```
+
+Maintain one Git repository at the Portfolio root.
+
+Do not initialize separate Git repositories inside frontend or backend.
+
+### Frontend
+
+Organize frontend code using a feature-based modular approach.
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── app/
+│   ├── assets/
+│   ├── components/
+│   │   ├── ui/
+│   │   └── shared/
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── portfolio/
+│   │   ├── dashboard/
+│   │   ├── projects/
+│   │   ├── profile/
+│   │   ├── skills/
+│   │   ├── experience/
+│   │   ├── certificates/
+│   │   ├── contact/
+│   │   └── settings/
+│   ├── layouts/
+│   ├── hooks/
+│   ├── contexts/
+│   ├── services/
+│   ├── routes/
+│   ├── styles/
+│   ├── utils/
+│   └── lib/
+├── tests/
+├── .env.example
+└── package.json
+```
+
+Each feature should contain its own components, pages, hooks, services, validation, utilities, and tests when applicable.
+
+Requirements:
+
+- Keep public portfolio and admin dashboard within the same frontend application.
+- Use separate layouts and appropriate route protection.
+- Separate UI rendering, application logic, and API communication.
+- Keep feature-specific logic inside its corresponding feature module.
+- Place reusable functionality in shared modules only when appropriate.
+- Avoid oversized components, duplicated logic, circular dependencies, and unnecessary coupling.
+- Maintain clear module boundaries.
+- Do not create unnecessary empty directories.
+
+### Backend
+
+Organize backend functionality by feature and responsibility.
+
+```text
+backend/
+├── src/
+│   ├── config/
+│   ├── modules/
+│   ├── middleware/
+│   ├── services/
+│   └── utils/
+├── supabase/
+│   ├── migrations/
+│   ├── functions/
+│   └── config.toml
+├── tests/
+├── .env.example
+└── package.json
+```
+
+If a standalone backend server is part of the approved architecture, separate routes, controllers, services, repositories, validation, and middleware.
+
+If Supabase alone satisfies the approved architecture, use the backend directory for database migrations, security policies, server-side functions, and relevant configurations.
+
+Do not introduce an unnecessary standalone server solely to satisfy the folder structure.
+
+Maintain independent frontend and backend dependencies, configurations, environment variables, testing, and deployment processes where applicable.
+
+## 5. Graphify Integration
+
+Integrate Graphify into the development workflow as a supplementary codebase analysis and dependency mapping tool.
+
+Graphify must help improve codebase understanding, identify affected dependencies, minimize unnecessary context consumption, and support regression prevention.
+
+### Initial Graphify Verification
+
+Before using Graphify:
+
+1. Verify whether Graphify is installed and accessible.
+2. Read its installed skill instructions.
+3. Inspect its configuration and available commands.
+4. Check whether an existing knowledge graph is available.
+5. Verify that sensitive files and generated artifacts are appropriately excluded.
+6. Determine whether an initial graph generation or incremental update is needed.
+
+Do not reinstall Graphify if it is already working.
+
+If Graphify is not installed or configured correctly, provide a step-by-step setup guide and wait for permission before installing anything.
+
+### Before Every Phase
+
+- Check the freshness of the existing knowledge graph.
+- Query Graphify for modules relevant to the current phase.
+- Identify affected files, components, functions, routes, shared utilities, database relationships, and external dependencies.
+- Identify previously completed functionality that could be affected.
+- Verify important graph findings directly against the actual source code.
+- Use these findings to establish the safest implementation approach.
+
+### During Every Phase
+
+- Consult Graphify when modifying shared components or interconnected features.
+- Use targeted graph queries rather than repeatedly scanning the entire repository.
+- Avoid unnecessary full graph regeneration.
+- Preserve existing module boundaries.
+- Identify potential breaking changes before implementation.
+- Do not assume that generated graph relationships are always complete or correct.
+- Continue to inspect actual source code whenever required.
+
+### After Every Phase
+
+- Update the graph using the appropriate supported incremental update process when relevant source files have changed.
+- Review newly introduced or modified dependencies.
+- Check for unexpected coupling or architectural violations.
+- Perform actual regression testing.
+- Record relevant Graphify findings in `PROJECT_PROGRESS.md`.
+- Report whether the knowledge graph is current, outdated, unavailable, or requires attention.
+
+### Graphify Security Requirements
+
+Exclude sensitive and unnecessary files from graph extraction, including:
+
+- Actual environment files.
+- API keys and credentials.
+- Private keys and certificates.
+- Sensitive personal information.
+- `node_modules/`.
+- Build outputs.
+- Git internals.
+- Generated graph artifacts.
+- Database dumps containing sensitive information.
+
+Maintain appropriate `.graphifyignore` and `.gitignore` rules.
+
+Review Graphify's data handling and external model usage before allowing extraction methods that transmit source code or documentation to additional external services.
+
+Do not upload my repository or generated knowledge graph to additional external services without my approval.
+
+Do not automatically install MCP servers, Git hooks, additional packages, or external integrations.
+
+Keep Graphify as a development tool, not a production dependency.
+
+If Graphify is unavailable, continue using normal source code inspection, dependency analysis, and testing. Do not block development solely because Graphify is unavailable.
+
+Graphify does not replace actual testing, security verification, or source code inspection.
+
+## 6. Updated Development Phases
+
+Follow the existing master phase plan while incorporating Phase 1.1.
+
+### Phase 0 — Discovery and Repository Setup
+
+Previously completed or confirmed through our existing development conversation. Verify its recorded status.
+
+### Phase 1 — Project Foundation and Design System
+
+Already completed.
+
+Preserve all existing functionality, configurations, layouts, routes, theme behavior, and design decisions.
+
+Do not repeat this phase.
+
+### Phase 1.1 — Modular Architecture Restructuring
+
+This is the next phase.
+
+Objectives:
+
+- Inspect the completed Phase 1 implementation.
+- Verify the existing Git checkpoint.
+- Establish a baseline test result.
+- Analyze existing dependencies using Graphify, if available.
+- Safely separate frontend and backend files.
+- Establish feature-based modular organization.
+- Update affected import paths and configuration files.
+- Preserve all completed functionality and visual appearance.
+- Update development and build commands.
+- Update GitHub and deployment configuration where applicable.
+- Update Graphify configuration for the new folder structure.
+- Update system documentation and progress records.
+
+Do not implement Phase 2 functionality during this phase.
+
+Treat Phase 1.1 as a restructuring phase rather than a redesign or feature-development phase.
+
+### Phase 2 — Database, Authentication, and Security
+
+Implement the approved database schema, Supabase configuration, administrator authentication, authorization, Row Level Security, storage policies, migrations, and security testing.
+
+### Phase 3 — Project Management CMS
+
+Implement project creation, editing, deletion, archiving, drafts, publishing, featured projects, image uploads, technology tags, and dynamic project presentation.
+
+### Phase 4 — Interactive Public Portfolio
+
+Implement the complete public portfolio, hero section, navigation, project filtering, galleries, project case studies, meaningful interactions, and professional animations.
+
+### Phase 5 — Remaining CMS Modules
+
+Implement profile management, skills, education, experience, certificates, social links, and website settings. Resume functionality is excluded by the confirmed scope.
+
+### Phase 6 — Contact and Integrations
+
+Implement approved contact functionality, admin inbox, email services, and external integrations.
+
+### Phase 7 — UI/UX Polish and Optimization
+
+Improve responsiveness, accessibility, SEO, image optimization, loading performance, and interaction quality.
+
+### Phase 8 — Quality Assurance and Security Testing
+
+Perform comprehensive functional testing, integration testing, regression testing, security verification, and release-readiness testing.
+
+### Phase 9 — Deployment and Handoff
+
+Configure the approved hosting services, production environment, deployment settings, live testing, maintenance documentation, and recovery procedures.
+
+Preserve previously approved phase requirements that are more detailed than these summaries.
+
+## 7. Mandatory Pre-Phase Workflow
+
+Before implementing any phase:
+
+1. Read the master planning documents and progress file.
+2. Inspect the actual repository state.
+3. Check Git status and recent commit history.
+4. Identify existing uncommitted changes.
+5. Confirm the previous phase's completion and verification status.
+6. Verify that a safe Git checkpoint exists.
+7. Check Graphify availability and graph freshness.
+8. Analyze relevant dependencies and potential impacts.
+9. Run available baseline tests.
+10. Identify existing bugs separately from newly introduced regressions.
+11. Define the current phase's objectives, scope, dependencies, affected files, risks, and acceptance criteria.
+12. Identify required manual setup before development can continue.
+
+If significant architectural changes are required, present the proposed approach and obtain my approval before implementing them.
+
+Do not overwrite, discard, or revert my existing uncommitted work.
+
+## 8. Phase Isolation and Regression Prevention
+
+Every phase must preserve previously completed functionality.
+
+Follow these principles:
+
+- Separation of concerns.
+- High cohesion.
+- Low coupling.
+- Modular feature boundaries.
+- Reusable components.
+- Backward-compatible interfaces.
+- Independent testing.
+- Incremental changes.
+- Secure defaults.
+
+Do not unnecessarily modify unrelated features.
+
+Do not perform broad refactoring outside the current phase.
+
+Do not replace working components, dependencies, or technologies without a justified reason.
+
+When modifying shared functionality, evaluate all affected consumers using Graphify and actual source inspection.
+
+If a database schema or API contract needs to change:
+
+- Explain the reason.
+- Identify affected modules.
+- Preserve backward compatibility where possible.
+- Use version-controlled migrations.
+- Establish a safe migration and recovery strategy.
+- Obtain approval before destructive or breaking changes.
+
+If newly introduced regressions occur, stop forward development and resolve them before continuing.
+
+Never bypass authentication, authorization, validation, or security policies to make functionality work.
+
+Never remove or weaken tests merely to make a phase pass.
+
+## 9. Testing Requirements
+
+Perform cumulative testing after every phase.
+
+Test the current phase and relevant previously completed phases.
+
+Depending on the approved technology stack, include:
+
+- Linting.
+- Type checking, when applicable.
+- Unit testing.
+- Component testing.
+- Integration testing.
+- Build verification.
+- API testing.
+- Authentication and authorization testing.
+- Database policy testing.
+- Responsive layout verification.
+- Accessibility testing.
+- Browser behavior testing.
+- End-to-end testing where appropriate.
+
+For restructuring phases, compare the post-change results against the original baseline.
+
+Verify existing:
+
+- Public routes.
+- Admin routes.
+- Navigation.
+- Theme switching and persistence.
+- Responsive layouts.
+- Shared components.
+- Previously implemented functionality.
+
+Only claim a test passed if it was actually executed successfully.
+
+Distinguish automated test results from manual verification requirements.
+
+If testing is blocked by missing credentials, services, dependencies, or environment restrictions, report the blocker clearly.
+
+Do not mark an unverified phase as fully complete.
+
+## 10. External Setup and Owner Instructions
+
+Whenever I need to perform a manual task, provide a detailed, beginner-friendly, step-by-step guide.
+
+This includes:
+
+- Git and GitHub setup.
+- Supabase project creation.
+- Database migrations.
+- Authentication configuration.
+- RLS policies.
+- Storage buckets and policies.
+- Environment variables.
+- Render backend deployment, if required.
+- Vercel frontend deployment, if selected.
+- Domain and DNS configuration.
+- Email service configuration.
+- Graphify setup.
+- Third-party integrations.
+
+For each setup guide, include:
+
+1. Why the setup is required.
+2. Whether it is mandatory or optional.
+3. The official website or documentation.
+4. Exactly where to navigate.
+5. Which buttons, menus, or settings to select.
+6. Which values to enter.
+7. Which commands to execute.
+8. Which project directory to use.
+9. How to verify successful configuration.
+10. Common errors and troubleshooting steps.
+11. Security considerations.
+12. Potential costs or service limitations.
+
+Verify current service-specific instructions against official documentation when necessary.
+
+I use Windows and may use PowerShell or Git Bash. Clearly identify which terminal each command is intended for.
+
+Do not mix incompatible command syntax.
+
+If external setup is a prerequisite, stop at the appropriate checkpoint and guide me through it before continuing.
+
+Never ask me to expose actual passwords, private API keys, service-role keys, or secrets in chat.
+
+## 11. Git Checkpoints and Commit Instructions
+
+Maintain a single Git repository at the Portfolio root.
+
+Every completed phase must have a separate, meaningful Git checkpoint.
+
+Before Phase 1.1, verify whether Phase 1 has already been committed.
+
+If not, provide instructions for safely committing the completed Phase 1 implementation before restructuring.
+
+After every phase, provide exact Git Bash commands to:
+
+1. Navigate to the repository root.
+2. Inspect Git status.
+3. Review modified and untracked files.
+4. Review the changes.
+5. Stage only approved files.
+6. Review staged changes.
+7. Commit the completed phase.
+8. Verify the resulting commit.
+9. Optionally push the commit to the correct remote branch.
+
+Example workflow:
+
+```bash
+git status --short
+git diff
+git add -- <reviewed-file-paths>
+git diff --cached
+git commit -m "appropriate phase commit message"
+git log -1 --oneline
+```
+
+Replace placeholders with actual reviewed file paths and appropriate commands.
+
+Account for moved, renamed, deleted, and newly created files.
+
+Check that credentials, environment files, generated Graphify artifacts, and unrelated changes are not included.
+
+Do not blindly use `git add .`.
+
+Suggested commit messages:
+
+```text
+Phase 0: docs: confirm portfolio scope and development baseline
+Phase 1: feat: establish portfolio foundation and theme system
+Phase 1.1: refactor: separate frontend and backend into modular architecture
+Phase 2: feat: add secure data authentication and storage foundation
+Phase 3: feat: implement project CMS and publishing workflow
+Phase 4: feat: build interactive public portfolio experience
+Phase 5: feat: complete portfolio content management modules
+Phase 6: feat: add approved contact and integration features
+Phase 7: perf: refine portfolio accessibility SEO and performance
+Phase 8: test: verify release readiness and resolve regressions
+Phase 9: chore: document production deployment and handoff
+```
+
+Adapt commit messages to the actual completed work.
+
+Provide separate optional push commands using the actual remote and branch.
+
+Do not automatically commit, push, merge, force-push, deploy, or execute destructive Git operations without my explicit permission.
+
+Provide safe rollback instructions appropriate to the current Git state. Prefer non-destructive recovery methods.
+
+## 12. Security Requirements
+
+- Never expose server-side secrets in frontend code.
+- Never commit actual environment files.
+- Maintain appropriate `.env.example` files.
+- Enforce database-level authorization and appropriate RLS policies.
+- Do not rely exclusively on frontend route protection.
+- Restrict admin functionality to authorized administrator accounts.
+- Prevent unauthorized access to drafts and private data.
+- Validate and sanitize user-controlled input.
+- Validate uploaded file types and sizes.
+- Apply secure storage policies.
+- Implement appropriate rate limiting and spam protection.
+- Avoid exposing sensitive information through logs or error messages.
+- Maintain secure production configurations.
+- Review dependencies for relevant security risks.
+
+Do not execute destructive database migrations or remote infrastructure changes without approval.
+
+## 13. Mandatory End-of-Phase Report
+
+After every phase, provide a structured report containing:
+
+### A. Phase Status
+
+- Phase number and name.
+- Completed, partially completed, blocked, or awaiting manual verification.
+- Acceptance criteria and their verification status.
+
+### B. Implementation Summary
+
+- Completed functionality.
+- Architectural changes.
+- Created, modified, moved, renamed, and removed files.
+- Updated folder tree when relevant.
+
+### C. Impact Analysis
+
+- Affected modules.
+- Shared dependencies.
+- Graphify findings, if available.
+- Potential impact on previously completed functionality.
+- Measures taken to prevent regressions.
+
+### D. Testing Results
+
+- Baseline tests.
+- Current-phase tests.
+- Cumulative regression tests.
+- Commands executed and actual results.
+- Failed or unavailable tests.
+- Remaining manual verification requirements.
+
+### E. Manual Setup Guide
+
+Provide detailed instructions for everything I need to configure.
+
+If no manual configuration is necessary, explicitly state that.
+
+### F. Manual Testing Guide
+
+Provide step-by-step instructions for running the system and manually verifying all relevant functionality.
+
+Include expected results for every important test.
+
+### G. Git Bash Commands
+
+Provide exact commands for reviewing, staging, committing, and optionally pushing the completed phase.
+
+### H. Risks and Recovery
+
+- Known issues.
+- Technical limitations.
+- Remaining risks.
+- Safe rollback or recovery instructions.
+
+### I. Progress Documentation
+
+Update `PROJECT_PROGRESS.md` with the current development state.
+
+### J. Next Phase
+
+Summarize the upcoming phase, dependencies, and any preparation I need to complete.
+
+Do not start implementing the upcoming phase.
+
+## 14. Documentation Maintenance
+
+Keep the following documents synchronized:
+
+### PORTFOLIO_SYSTEM_PLAN.md
+
+Contains functional requirements, system architecture, database design, security requirements, and approved design direction.
+
+### PORTFOLIO_MASTER_PHASE_PLAN.md
+
+Contains the complete development roadmap, modular architecture, Graphify integration, testing requirements, Git procedures, and approval gates.
+
+### PROJECT_PROGRESS.md
+
+Contains the actual implementation state, including:
+
+- Current phase.
+- Phase status.
+- Confirmed requirements.
+- Approved technical decisions.
+- Completed functionality.
+- Pending tasks.
+- Changed files.
+- Test results.
+- Known issues.
+- Manual setup requirements.
+- Database migration status.
+- Graphify availability and graph freshness.
+- Git checkpoint status and commit hash, when verified.
+- Exact next action.
+
+### AGENTS.md
+
+Contains concise repository-wide instructions that future coding agent sessions must follow.
+
+Reference the master planning documents rather than unnecessarily duplicating their entire contents.
+
+### README.md
+
+Contains installation instructions, folder structure, architecture overview, development commands, testing commands, environment configuration, and deployment guidance.
+
+Update relevant documentation whenever requirements or implementation details change.
+
+Do not silently remove previously confirmed requirements.
+
+## 15. Session Recovery and Context Management
+
+If development is interrupted, the context window becomes limited, or usage limits are reached:
+
+- Preserve existing implementation.
+- Update `PROJECT_PROGRESS.md` at meaningful checkpoints during development, not only at the end.
+- Record incomplete tasks and the exact next action.
+- Record tests already executed.
+- Record manual setup that remains incomplete.
+- Record relevant Graphify findings and graph status.
+- Avoid restarting completed work.
+
+When resuming:
+
+1. Read the master documents and progress file.
+2. Inspect actual source code and Git state.
+3. Check Graphify availability and freshness.
+4. Confirm which tasks are genuinely completed.
+5. Resume from the last incomplete approved task.
+
+Use targeted file inspection and Graphify queries to minimize unnecessary context consumption.
+
+Do not repeatedly read the entire codebase when targeted inspection is sufficient.
+
+Do not sacrifice correctness, security, or testing merely to reduce token usage.
+
+## 16. Mandatory Approval Gates
+
+Work on only one approved phase at a time.
+
+After completing a phase, STOP.
+
+Allow me to:
+
+- Complete required manual setup.
+- Run the provided testing instructions.
+- Verify functionality.
+- Review code changes.
+- Commit the completed phase.
+- Approve the next phase.
+
+Do not proceed automatically.
+
+If a phase is blocked, provide the exact actions needed to unblock it.
+
+If an unexpected architectural decision is required, explain the available options, advantages, disadvantages, and potential impact before asking for approval.
+
+## 17. Immediate Next Action
+
+Phase 1 is already completed.
+
+Your immediate task is to prepare Phase 1.1 — Modular Architecture Restructuring.
+
+Before modifying anything:
+
+1. Read all existing planning and progress documents.
+2. Inspect the current repository and completed Phase 1 implementation.
+3. Verify whether Phase 1 has a safe Git checkpoint.
+4. Verify Graphify installation and configuration.
+5. Generate or update the knowledge graph only when appropriate and approved.
+6. Analyze current dependencies and affected modules.
+7. Run baseline tests.
+8. Identify which files must be moved into frontend and backend.
+9. Establish a safe restructuring strategy.
+10. Identify potential risks and necessary configuration changes.
+11. Present the proposed Phase 1.1 plan for my approval.
+
+Update the master planning documents to incorporate Phase 1.1, modular frontend/backend separation, Graphify integration, and all requirements established in this master prompt.
+
+Do not restart Phase 1.
+
+Do not implement Phase 2.
+
+Do not unnecessarily regenerate existing functionality.
+
+Wait for my approval before performing the architectural restructuring.
 ## 5. Phase 0 — Discovery, decisions and repository baseline
 
 **Goal:** Confirm the plan, stack and project starting state without prematurely modifying code.
 
 **Scope:** Continue the existing discovery interview. Confirm MVP features, content permissions, publishing semantics, media visibility, design preferences, single-owner auth, database/provider choices, GitHub usage, Render vs Vercel vs another host, and cost constraints. Confirm any existing code and technical decisions already approved. Define public/admin routes, data contracts, security model and test strategy. After approval, record decisions and initialize the progress/README baseline if missing. Do not modify application code during discovery.
 
-**Owner setup gate:** If needed, guide me through Git installation/checks, opening the exact `Portfollio` root in Git Bash or VS Code, Git identity, local repository initialization, creating a private GitHub repository (recommended during development), HTTPS/SSH authentication, and safely attaching the remote. First inspect existing Git state; never initialize a nested repository, overwrite an existing remote, or create duplicate repositories. If using an existing remote with history, inspect it and explain how to reconcile safely without force-pushing. Confirm `.gitignore` and secret handling before first staging or pushing. See Section 15 for the Git workflow.
+**Owner setup gate:** If needed, guide me through Git installation/checks, opening the exact `Portfolio` root in Git Bash or VS Code, Git identity, local repository initialization, creating a private GitHub repository (recommended during development), HTTPS/SSH authentication, and safely attaching the remote. First inspect existing Git state; never initialize a nested repository, overwrite an existing remote, or create duplicate repositories. If using an existing remote with history, inspect it and explain how to reconcile safely without force-pushing. Confirm `.gitignore` and secret handling before first staging or pushing. See Section 15 for the Git workflow.
 
 **Exit checks:** Approved requirements and architecture, baseline inventory, agreed next phase, Git status and working tree documented. No personal secrets in any document or commit. Existing functionality untouched. GitHub setup can be deferred if owner approves local-only checkpoints.
 
@@ -99,6 +768,214 @@ The following execution phases refine Sections 13–14 of the original system pl
 **Exit checks:** Local app starts; production build and agreed baseline tests pass; routes and 404 work; dark/light toggle survives refresh/navigation; mobile layout and keyboard/reduced-motion behavior are verified. No secrets committed. Existing routes preserved.
 
 **Suggested commit:** `git commit -m "feat: establish portfolio foundation and theme system"`
+
+
+# Phase 1.1 — Modular Architecture Restructuring
+
+Phase 1 is already completed. However, I forgot to include an important architectural requirement during the initial planning.
+
+Before proceeding to Phase 2, introduce **Phase 1.1 — Modular Architecture Restructuring**.
+
+My actual root project folder is named `Portfolio`.
+
+I want the system to follow a feature-based modular monorepo architecture, with separate frontend and backend directories inside a single root Git repository.
+
+## 1. Required Root Structure
+
+```text
+Portfolio/
+├── frontend/
+├── backend/
+├── PORTFOLIO_SYSTEM_PLAN.md
+├── PORTFOLIO_MASTER_PHASE_PLAN.md
+├── PROJECT_PROGRESS.md
+├── README.md
+├── .gitignore
+└── .graphifyignore
+```
+
+Preserve other existing repository-wide configurations and agent skill directories where applicable.
+
+## 2. Pre-Implementation Requirements
+
+Before making any changes:
+
+- Read the system plan, master phase plan, and project progress documentation.
+- Inspect the completed Phase 1 implementation.
+- Inspect the current Git status, commit history, dependencies, and configuration.
+- Verify whether Phase 1 has already been committed. If not, provide instructions for creating a safe checkpoint before restructuring.
+- Run baseline tests and verify existing functionality.
+- If Graphify is installed, use it to analyze dependencies and identify affected files.
+- Present a safe restructuring plan and obtain my approval before implementing it.
+
+Do not restart Phase 1 or recreate already completed functionality.
+
+## 3. Frontend Architecture
+
+Place all frontend application code inside `frontend/`.
+
+Use a feature-based modular structure similar to:
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── app/
+│   ├── assets/
+│   ├── components/
+│   │   ├── ui/
+│   │   └── shared/
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── portfolio/
+│   │   ├── dashboard/
+│   │   ├── projects/
+│   │   ├── profile/
+│   │   ├── skills/
+│   │   ├── experience/
+│   │   ├── certificates/
+│   │   ├── contact/
+│   │   └── settings/
+│   ├── layouts/
+│   ├── hooks/
+│   ├── contexts/
+│   ├── services/
+│   ├── routes/
+│   ├── styles/
+│   ├── utils/
+│   └── lib/
+├── tests/
+├── .env.example
+└── package.json
+```
+
+This is a target structure, not a requirement to create empty directories prematurely.
+
+Requirements:
+
+- Keep public portfolio and admin dashboard in the same frontend application, with separate layouts and protected routes where appropriate.
+- Organize feature-specific components, pages, hooks, services, utilities, and tests within their respective feature modules.
+- Separate shared components from feature-specific components.
+- Separate UI rendering, application logic, and API communication.
+- Avoid oversized files, duplicated logic, circular dependencies, and unnecessary coupling.
+- Preserve all completed Phase 1 features, including the black-and-white theme, dark/light toggle, responsive layouts, routing, and existing interactions.
+
+## 4. Backend Architecture
+
+Place backend-related files inside `backend/`.
+
+If the approved technology stack includes a standalone backend server, follow a structure similar to:
+
+```text
+backend/
+├── src/
+│   ├── config/
+│   ├── modules/
+│   │   ├── auth/
+│   │   ├── projects/
+│   │   ├── profile/
+│   │   ├── skills/
+│   │   ├── experience/
+│   │   ├── certificates/
+│   │   ├── contact/
+│   │   └── settings/
+│   ├── middleware/
+│   ├── services/
+│   └── utils/
+├── supabase/
+│   ├── migrations/
+│   ├── functions/
+│   └── config.toml
+├── tests/
+├── .env.example
+└── package.json
+```
+
+Requirements:
+
+- Preserve the previously approved technology stack.
+- Organize backend functionality by feature.
+- Separate routes, controllers, services, repositories, validation, and middleware where applicable.
+- Keep privileged operations and sensitive credentials server-side.
+- Maintain clear communication contracts between frontend and backend.
+- Keep database migrations and security policies version-controlled.
+- If the approved architecture uses Supabase without a standalone server, use the backend directory for Supabase configurations, migrations, database policies, and server-side functions.
+- Do not introduce an unnecessary backend server solely to satisfy the folder structure.
+- Do not implement Phase 2 functionality prematurely.
+
+## 5. Repository and Configuration Requirements
+
+- Maintain a single Git repository at the Portfolio root.
+- Do not initialize separate Git repositories in frontend or backend.
+- Manage frontend and backend dependencies independently where applicable.
+- Maintain separate environment configurations.
+- Never commit actual environment files or sensitive credentials.
+- Update import paths, aliases, build scripts, test configurations, routing, environment variable loading, and deployment configurations affected by the restructuring.
+- Keep project documentation and agent skills at the root.
+- Ensure frontend and backend can be independently developed, tested, built, and deployed where applicable.
+- Update Graphify configurations and graph outputs if Graphify is available.
+
+## 6. Regression Protection
+
+The purpose of Phase 1.1 is architectural restructuring, not feature development or redesign.
+
+- Preserve all existing working functionality.
+- Preserve existing uncommitted work.
+- Avoid unnecessary UI changes.
+- Avoid unnecessary dependency upgrades or replacements.
+- Do not remove existing features.
+- Do not bypass or disable tests.
+- Run the same baseline tests after restructuring.
+- Run cumulative regression tests for all completed Phase 1 functionality.
+- Verify that the application still runs, builds, and behaves as expected.
+- Compare results against the pre-restructuring baseline.
+- Resolve any newly introduced issues before marking Phase 1.1 complete.
+
+If a breaking architectural change is unavoidable, explain its impact and obtain my approval first.
+
+## 7. Documentation Updates
+
+Update the following files:
+
+- `PORTFOLIO_SYSTEM_PLAN.md`
+- `PORTFOLIO_MASTER_PHASE_PLAN.md`
+- `PROJECT_PROGRESS.md`
+- `README.md`
+
+Record Phase 1.1 as a separate phase between Phase 1 and Phase 2.
+
+Update all subsequent phases to follow the modular frontend/backend architecture without removing previously approved requirements.
+
+Document the new folder structure, architectural boundaries, development commands, deployment configuration, and confirmed decisions.
+
+## 8. Required Deliverables After Phase 1.1
+
+Provide:
+
+1. Phase completion status.
+2. Updated project folder tree.
+3. List of moved, created, modified, and removed files.
+4. Explanation of architectural changes.
+5. Baseline and regression test results.
+6. Confirmation of which previously completed features remain functional.
+7. Exact commands for running the frontend and backend locally, where applicable.
+8. Step-by-step instructions for any required manual setup.
+9. Updated GitHub, Supabase, Render, or Vercel configuration instructions, where applicable.
+10. Exact Git Bash commands for reviewing, staging, and committing Phase 1.1.
+11. Separate optional Git push commands.
+12. Safe rollback instructions.
+13. Updated PROJECT_PROGRESS.md.
+14. A summary of the upcoming Phase 2.
+
+Suggested commit message:
+
+`refactor: separate frontend and backend into modular architecture`
+
+Do not automatically commit, push, deploy, or execute destructive operations.
+
+After completing Phase 1.1, STOP and wait for my manual verification, Git commit, and explicit approval before proceeding to Phase 2.
+
+All existing instructions from the master phase plan remain applicable.
 
 ## 7. Phase 2 — Database, authentication and media security
 
@@ -128,7 +1005,7 @@ The following execution phases refine Sections 13–14 of the original system pl
 
 **Goal:** Build a polished visitor-facing experience on top of the real published project flow.
 
-**Scope:** Hero, navbar, about/skills/experience/certificates/resume/contact section layouts as approved; project cards, featured work, index/search/filter, full project details/case studies, gallery/lightbox, technology-linked navigation, restrained transitions and interactive features selected during discovery. Where a later CMS editor is not yet implemented, use clearly labeled local development fixtures or honest empty states; never hardcode personal content that should ultimately be managed in CMS. Preserve Phase 3 project queries and publish behavior.
+**Scope:** Hero, navbar, about/skills/experience/certificates/contact section layouts as approved; project cards, featured work, index/search/filter, full project details/case studies, gallery/lightbox, technology-linked navigation, restrained transitions and interactive features selected during discovery. Where a later CMS editor is not yet implemented, use clearly labeled local development fixtures or honest empty states; never hardcode personal content that should ultimately be managed in CMS. Preserve Phase 3 project queries and publish behavior.
 
 **Owner guide:** Explain how to evaluate the site on desktop/mobile, switch both themes, browse filters, test keyboard and reduced motion, and provide genuine approved profile/project content or design feedback. Do not publish private project screenshots or credentials.
 
@@ -140,9 +1017,9 @@ The following execution phases refine Sections 13–14 of the original system pl
 
 **Goal:** Make all agreed public content manageable without manual code editing.
 
-**Scope:** Profile/hero/about, skills and project relationships, experience, education, certificates, resume, social links, approved section visibility/order, site settings and real admin dashboard summaries. Add versioned migrations only when necessary. Integrate each editor with its corresponding public view and remove temporary fixtures. Implement safe file replacement, validation, confirmations, loading/error states and appropriate visibility rules. Split into smaller checkpoints if needed; remain in Phase 5 until all required modules are complete.
+**Scope:** Profile/hero/about, skills and project relationships, experience, education, certificates, social links, approved section visibility/order, site settings and real admin dashboard summaries. Add versioned migrations only when necessary. Integrate each editor with its corresponding public view and remove temporary fixtures. Implement safe file replacement, validation, confirmations, loading/error states and appropriate visibility rules. Split into smaller checkpoints if needed; remain in Phase 5 until all required modules are complete.
 
-**Owner guide:** Provide a walkthrough for editing each module, adding a certificate, uploading an approved resume PDF, managing social links, toggling visibility and verifying public changes. Explain actual restrictions and what content stays private.
+**Owner guide:** Provide a walkthrough for editing each module, adding a certificate, managing approved certificate images, managing social links, toggling visibility and verifying public changes. Explain actual restrictions and what content stays private.
 
 **Exit checks:** All approved CRUD and publication/visibility rules work; dashboard counts reflect real data; profile edits do not break projects; deleting or changing a skill preserves valid project associations according to agreed rules; no temporary content remains in production views; prior authorization, publishing, navigation and theme tests pass.
 
@@ -198,7 +1075,7 @@ The following execution phases refine Sections 13–14 of the original system pl
 
 ## 15. Git Bash checkpoints and commit instructions — required every phase
 
-Assume I use Windows and Git Bash. Give commands for my actual repository and actual package manager. The folder name is `Portfollio`, but the full filesystem path is not known until inspected. Open Git Bash in the project root; do not invent a drive path.
+Assume I use Windows and Git Bash. Give commands for my actual repository and actual package manager. The folder name is `Portfolio`, but the full filesystem path is not known until inspected. Open Git Bash in the project root; do not invent a drive path.
 
 ### Initial Git setup (only if needed)
 
@@ -221,7 +1098,7 @@ The agent must list exact files changed in this phase, stage only those intended
 Template for the agent (replace placeholders with exact real paths and the phase-specific message; **do not tell me to execute the template unchanged**):
 
 ```bash
-# Run from the Portfollio repository root.
+# Run from the Portfolio repository root.
 git status --short
 git diff --stat
 git diff

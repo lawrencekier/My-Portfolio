@@ -9,20 +9,33 @@
     "npm": ">=11.0.0 <12"
   },
   "workspaces": [
-    "apps/*",
+    "frontend",
+    "backend",
     "packages/*"
   ],
   "scripts": {
-    "predev": "npm run build --workspace @portfolio/shared && npm run build --workspace @portfolio/api",
+    "predev": "npm run build:backend",
     "dev": "concurrently --kill-others --names shared,api-types,api,web \"npm run dev --workspace @portfolio/shared\" \"npm run dev:types --workspace @portfolio/api\" \"npm run dev --workspace @portfolio/api\" \"npm run dev --workspace @portfolio/web\"",
     "build": "npm run build --workspace @portfolio/shared && npm run build --workspace @portfolio/api && npm run build --workspace @portfolio/web",
+    "build:shared": "npm run build --workspace @portfolio/shared",
+    "build:frontend": "npm run build:shared && npm run build --workspace @portfolio/web",
+    "build:backend": "npm run build:shared && npm run build --workspace @portfolio/api",
+    "predev:frontend": "npm run build:shared",
+    "dev:frontend": "concurrently --kill-others --names shared,web \"npm run dev --workspace @portfolio/shared\" \"npm run dev --workspace @portfolio/web\"",
+    "predev:backend": "npm run build:backend",
+    "dev:backend": "concurrently --kill-others --names shared,api-types,api \"npm run dev --workspace @portfolio/shared\" \"npm run dev:types --workspace @portfolio/api\" \"npm run dev --workspace @portfolio/api\"",
+    "start:backend": "npm run start --workspace @portfolio/api",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "npm run build --workspace @portfolio/shared && npm run typecheck --workspaces --if-present && tsc -p tsconfig.tests.json --noEmit",
     "pretest": "npm run build --workspace @portfolio/shared",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "test:frontend": "npm run build:shared && vitest run --project web",
+    "test:backend": "npm run build:shared && vitest run --project backend",
+    "test:shared": "npm run build:shared && vitest run --project shared",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "check": "npm run lint && npm run check:architecture && npm run typecheck && npm test && npm run build",
     "preview": "npm run preview --workspace @portfolio/web"
   },
   "devDependencies": {

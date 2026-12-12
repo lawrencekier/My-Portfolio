@@ -9,17 +9,26 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'web',
-          include: ['apps/web/src/**/*.test.{ts,tsx}'],
+          include: ['frontend/src/**/*.test.{ts,tsx}'],
           environment: 'happy-dom',
-          setupFiles: ['apps/web/src/test/setup.ts'],
+          setupFiles: ['frontend/tests/helpers/setup.ts'],
           restoreMocks: true,
         },
       },
       {
         extends: true,
         test: {
-          name: 'node',
-          include: ['apps/api/src/**/*.test.ts', 'packages/shared/src/**/*.test.ts'],
+          name: 'backend',
+          include: ['backend/src/**/*.test.ts', 'backend/tests/**/*.test.ts'],
+          environment: 'node',
+          restoreMocks: true,
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'shared',
+          include: ['packages/shared/src/**/*.test.ts'],
           environment: 'node',
           restoreMocks: true,
         },
