@@ -1,7 +1,7 @@
 # Approved portfolio system specification
 
 - **Approved:** 2026-12-11, Asia/Singapore
-- **Authorization:** The owner approved the proposed system plan and completion of Phase 0 only.
+- **Authorization:** The owner approved the proposed system plan and Phase 0, then separately authorized Phase 1 only; Phase 2 and later phases remain gated.
 - **Execution guide:** [PORTFOLIO_MASTER_PHASE_PLAN.md](../PORTFOLIO_MASTER_PHASE_PLAN.md)
 - **Original requirements:** [PORTFOLIO_SYSTEM_PLAN.md](../PORTFOLIO_SYSTEM_PLAN.md)
 - **Current state and next action:** [PROJECT_PROGRESS.md](../PROJECT_PROGRESS.md)
@@ -10,7 +10,7 @@
 
 The owner's explicit decisions govern product scope. The master phase plan governs sequencing, setup, non-regression, verification, checkpoint instructions and phase gates. This document records the specification approved in the conversation; it does not authorize all implementation phases.
 
-Only Phase 0 documentation and repository-baseline work is currently approved. Phase 1 requires separate explicit approval after the Phase 0 checkpoint. Do not automatically commit, push, deploy, apply remote migrations, create paid resources or perform destructive operations.
+Phase 0 was completed at verified checkpoint `911a8bf`. The owner separately approved Phase 1 on 2026-12-11 with "proceed 2 phase 1"; its scope is the foundation defined in the master guide and [Phase 1 record](phases/PHASE_1.md). Phase 2 and later phases still require separate approval. Do not automatically commit, push, deploy, apply remote migrations, create paid resources or perform destructive operations.
 
 The confirmed working directory is `C:\Users\PersonalPC\Desktop\Portfolio`. Although the original playbook says `Portfollio`, the owner accepted the currently opened folder during discovery. Preserve its current name and do not create another nested project root.
 

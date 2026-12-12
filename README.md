@@ -2,12 +2,88 @@
 
 An approved plan for a professional monochrome developer portfolio and a secure owner dashboard using PERN, Supabase and Render.
 
-**Current status:** Phase 0 documentation prepared and local Git setup verified on `main`, preserving the existing `9aa7884` commit and configured `origin`. Continue at **review identity, files and checkpoint**; initialization is already complete in this workspace. The owner's review/commit remains pending. No application has been scaffolded. There is no dev server, package manifest, dependency installation, database migration or deployment yet.
+**Current status:** Phase 1's local React/Express foundation and agent verification are complete. Lint, type checks, 31 unit/API tests, 32 browser checks and the production build pass; owner manual acceptance and the Phase 1 commit are pending. Phase 2 is not approved. Phase 0 remains complete at `911a8bf`; optional GitHub push success is still unverified. No database, real authentication, content editing or deployment has been created.
+
+## Run the Phase 1 foundation
+
+Dependencies are already installed in this workspace. Node `24.x` and npm `11.x` are required; the verified versions here are Node `24.11.1` and npm `11.6.2`. No Supabase account setup, credentials or `.env` file is needed for this phase.
+
+1. Open PowerShell in the project root and start both services:
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\PersonalPC\Desktop\Portfolio'
+npm.cmd run dev
+```
+
+Git Bash equivalent:
+
+```bash
+cd "/c/Users/PersonalPC/Desktop/Portfolio"
+npm run dev
+```
+
+2. Keep that terminal open. The frontend prints `http://127.0.0.1:5173/`; the API prints `http://127.0.0.1:4000/api/health`.
+3. Open the frontend URL in your browser. Public routes are `/`, `/projects` and `/blog`; missing project/article addresses display an honest not-found state.
+4. For the development-only owner layout, open `http://127.0.0.1:5173/admin/dashboard`. It is labeled **Local development preview**. No sign-in, saving, uploaded media, private data, counts or publishing functionality is claimed. The connection card performs a real API liveness request and supports retry.
+5. Use Ctrl+C in the terminal to stop the services you started. If startup reports a port conflict, stop and report it instead of terminating an unrelated application. The services bind to loopback; physical phone access over LAN is not configured in this phase.
+
+The shared package and API are built automatically before development starts. Their TypeScript watch processes, Node's built-in API watcher and Vite then run together. Local UI/API changes do not require manual restarts. System/light/dark controls are shared across public and admin routes; unavailable browser storage falls back to a usable current-tab preference.
+
+### Recreate locked dependencies only when needed
+
+On this machine, Windows' certificate store is needed for registry trust. These commands keep TLS verification enabled and affect the current terminal session only:
+
+```powershell
+$env:NODE_USE_SYSTEM_CA = '1'
+npm.cmd ci
+```
+
+Git Bash equivalent: `NODE_USE_SYSTEM_CA=1 npm ci`. Do not disable npm TLS verification. Installing dependencies is already complete here; do not repeat it just to start the app. The lockfile is tracked; `node_modules` and generated output stay ignored.
+
+### Automated checks
+
+Run the cumulative local checks before browser tests; this also builds the production preview:
+
+```powershell
+npm.cmd run check
+$env:PLAYWRIGHT_BROWSERS_PATH = 'D:\PortfolioTools\playwright'
+npm.cmd run test:e2e
+```
+
+Git Bash equivalent:
+
+```bash
+npm run check
+PLAYWRIGHT_BROWSERS_PATH='D:/PortfolioTools/playwright' npm run test:e2e
+```
+
+The headless Chromium browser is already installed at that D: path. Set the variable in each new browser-test terminal on this machine; it is not required for normal app startup. C: had only 859 MB free, so the full browser installation failed there. The owner-approved D: cache avoids deleting personal files. To restore the browser if that cache is missing, use:
+
+```powershell
+$env:NODE_USE_SYSTEM_CA = '1'
+$env:PLAYWRIGHT_BROWSERS_PATH = 'D:\PortfolioTools\playwright'
+npx.cmd --no-install playwright install chromium --only-shell
+```
+
+Do not rerun the installer when the cache is present. Test reports, traces and screenshots are in ignored `playwright-report/` and `test-results/`. Automated checks use local synthetic/empty data only. They do not create Supabase resources or deploy anything.
+
+### Manual Phase 1 acceptance
+
+1. Start the app, open `/`, and verify the public navigation and honest empty states.
+2. Choose dark mode, open Projects and the local workspace, then refresh. Confirm the preference persists. Select System and verify it follows your device; explicit Light/Dark overrides it.
+3. Use Tab/Shift+Tab: focus indicators must be visible. The first Tab exposes **Skip to content**. Test navigation with Enter. At a narrow viewport, open the mobile menu and press Escape; focus returns to its trigger.
+4. Use your browser's responsive view at phone (390 px), tablet (820 px) and desktop (1440 px) widths. Confirm there is no horizontal overflow and the workspace section selector works on smaller screens.
+5. Enable reduced-motion emulation/device preference and confirm all content remains visible and navigation works without entrance motion/smooth scrolling.
+6. Open `/projects/unavailable` or another missing path and refresh; confirm the not-found screen works.
+7. Open `/admin/dashboard`; the live connection should say **API reachable** while both services run. This verifies process liveness, not a database connection. Open the API health URL to inspect the matching JSON.
+8. To inspect the production build, run `npm.cmd run build`, then `npm.cmd run preview`, and open `http://127.0.0.1:4173/`. `/admin/dashboard` must show the public not-found screen and the local workspace link must be absent. Stop preview with Ctrl+C.
+
+See [Phase 1's record](docs/phases/PHASE_1.md) for acceptance results, file boundaries, owner checkpoint commands and limitations. Phase 2 requires separate explicit approval after the Phase 1 gate.
 
 ## Governing documents
 
 - [Master phase plan](PORTFOLIO_MASTER_PHASE_PLAN.md): sequencing, tests, owner setup and phase approval gates.
-- [Approved system specification](docs/APPROVED_SYSTEM_PLAN.md): decisions approved on 2026-12-11, including Phase 0 authorization only.
+- [Approved system specification](docs/APPROVED_SYSTEM_PLAN.md): product decisions and separate Phase 0/Phase 1 authorizations recorded on 2026-12-11.
 - [Progress and exact next action](PROJECT_PROGRESS.md): current verified state and outstanding work.
 - [Original system plan](PORTFOLIO_SYSTEM_PLAN.md): discovery reference; approved decisions supersede its proposed defaults.
 
@@ -29,7 +105,7 @@ Use this path command in PowerShell:
 Set-Location -LiteralPath 'C:\Users\PersonalPC\Desktop\Portfolio'
 ```
 
-The `git` commands in the setup sections below work in either shell. The owner has now completed the remote check, fresh initialization, fetch, history inspection and mixed-reset steps in this workspace. Continue with staging/review rather than repeating them. Initialize only once; if a repository already exists, inspect its root, branch, remote and changes instead of repeating initialization.
+The `git` commands in the setup sections below work in either shell. The owner has completed the remote check, initialization, fetch, history inspection and Phase 0 commit. Continue with [Phase 1's checkpoint commands](docs/phases/PHASE_1.md) rather than repeating the historical setup below. Initialize only once; if a repository already exists, inspect its root, branch, remote and changes instead of repeating initialization.
 
 The later `read -r` identity block is Git Bash syntax. If identity needs changing while using PowerShell, use this equivalent after local setup:
 
@@ -46,6 +122,8 @@ git config --local user.email $portfolioGitEmail
 These are commit metadata, not login credentials. For version checks in PowerShell, use `npm.cmd --version` if execution policy blocks `npm.ps1`.
 
 ## Phase 0 owner setup: reuse the existing GitHub repository
+
+These sections retain the completed repository setup and account troubleshooting record. Initialization and the Phase 0 commit are already complete; do not repeat them to run Phase 1.
 
 ### Verified repository and mandatory safety check
 
@@ -217,10 +295,39 @@ Expected: a normal fast-forward push preserving the initial commit. If rejected 
 
 This phase requires an agreed existing-repository path and local checkpoint. If the owner wants to defer GitHub connection and use local-only checkpoints, that waiver must be explicit and recorded. A remote push itself is optional.
 
+### HTTP 403: GitHub is using the other project's account
+
+The owner's push was denied as `teamcipher-2025` to `lawrencekier/My-Portfolio`. Commit author metadata is already configured locally and does not select the authenticated GitHub account. The local Phase 0 commit is safe; this optional-backup failure does not reopen the completed phase gate.
+
+1. Open [GitHub](https://github.com/) and use your profile picture > **Switch account** to select `lawrencekier`. If necessary, use **Add account** and sign in to that account. Keep the other account available for its own project. See [GitHub account switching](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/switching-between-accounts).
+2. In PowerShell at this portfolio root, select the intended authentication username only for this repository, then request browser authentication:
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\PersonalPC\Desktop\Portfolio'
+git config --local credential.https://github.com.username lawrencekier
+git credential-manager github login --username lawrencekier --browser --force
+```
+
+3. Complete the GitHub browser prompt as `lawrencekier`, including any required MFA/authorization. If the browser shows the other account, switch to the intended account before authorizing. Keep passwords, tokens and device codes in the official authentication flow, not chat.
+4. Verify the effective preference and retry the normal push:
+
+```powershell
+git config --get-urlmatch credential.username https://github.com/lawrencekier/My-Portfolio.git
+git push -u origin main
+```
+
+Expected: the preference prints `lawrencekier`; the push is a normal fast-forward establishing upstream tracking. If the error still says `denied to teamcipher-2025`, the intended authentication was not selected; if it names `lawrencekier`, inspect that account's actual repository permissions and report the new error without secrets. Do not force-push.
+
+The agent verified installed GCM `2.6.1` and its login flags using `git credential-manager github login --help`. No login, credential deletion, configuration change or push was performed by the agent. Repository-local credential selection is supported by [Git credential configuration](https://git-scm.com/docs/gitcredentials); [GitHub's GCM guide](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git) explains browser authentication and secure storage. Existing shared credential entries need no deletion. The owner must perform the login and push; success is not yet verified.
+
+These post-checkpoint README/progress notes belong in the next reviewed commit. The existing Phase 0 commit does not need amendment to resolve authentication.
+
 ## Phase 0 manual acceptance checklist
 
+Historical completed checklist: do not use this baseline inventory or six-file checkpoint for Phase 1. Use the current manual acceptance and 55-file checkpoint in [the Phase 1 guide](docs/phases/PHASE_1.md).
+
 1. Open the approved specification and confirm the decisions, particularly no resume, optional project links, private drafts, MFA, media expiry and free-service limitations.
-2. Open the progress file. Confirm that future phases are unapproved, local repository setup is verified, and owner review/commit is still pending.
+2. Open the progress file. Confirm that Phase 0 and its local commit are verified, future phases remain unapproved, and any optional-push issue is tracked separately.
 3. Confirm the existing root contains only the expected documents and `.gitignore`; no application/dependency folders were created.
 4. Confirm both original governing plans remain intact. Their baseline SHA-256 values are recorded in the progress file.
 5. Confirm the existing root, branch and remote against the setup record above; continue at review/checkpoint without repeating initialization.
@@ -251,4 +358,4 @@ Phase 0 has changed no application, database, storage or provider state. The fou
 
 ## Next phase
 
-Phase 1 will establish the approved application foundation, public/admin shells, shared components, routing, persistent monochrome themes and baseline test harness. It depends on the verified Phase 0 gate and separate owner approval. Before implementation the agent must explain its file boundary, dependencies, baseline checks and acceptance criteria.
+Phase 2 will establish the approved database, authentication, authorization and storage foundations. It depends on owner acceptance of Phase 1, a verified owner checkpoint and separate explicit approval. Supabase setup will receive a beginner guide before implementation depends on it; no remote migrations, deployment or Phase 2 work is authorized yet. The exact current action is to test and checkpoint Phase 1 using its guide.
